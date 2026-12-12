@@ -15,8 +15,9 @@ const email = "ibadsiddiqui505@gmail.com";
 const introStartedAt = performance.now();
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const phoneIntro = window.matchMedia("(max-width: 620px)").matches;
-const introMinDuration = reduceMotion ? 0 : phoneIntro ? 6400 : 5900;
-const introExitDuration = reduceMotion ? 0 : 1050;
+const tabletIntro = window.matchMedia("(max-width: 900px)").matches;
+const introMinDuration = reduceMotion ? 0 : phoneIntro ? 6800 : tabletIntro ? 6500 : 6200;
+const introExitDuration = reduceMotion ? 0 : 900;
 let introDone = false;
 
 /* ============================================================
