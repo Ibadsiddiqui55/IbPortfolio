@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="styles.css">
   <noscript>
     <style>
-      .reveal, .hero-copy > * { opacity: 1; transform: none; }
+      .reveal, .hero-copy > *, .kinetic-word { opacity: 1; transform: none; animation: none; }
     </style>
   </noscript>
 </head>
@@ -44,6 +44,7 @@
     <nav class="site-nav" data-nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#viewport-lab">UI Lab</a>
       <a href="#terminal">Terminal</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
@@ -64,25 +65,14 @@
           <line x1="17" y1="9" x2="23" y2="15"/>
         </svg>
       </button>
-      <!-- Dark / Light mode toggle -->
-      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle title="Toggle theme">
-        <!-- Sun icon (shown in dark mode) -->
-        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="5"/>
-          <line x1="12" y1="1" x2="12" y2="3"/>
-          <line x1="12" y1="21" x2="12" y2="23"/>
-          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-          <line x1="1" y1="12" x2="3" y2="12"/>
-          <line x1="21" y1="12" x2="23" y2="12"/>
-          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-        </svg>
-        <!-- Moon icon (shown in light mode) -->
-        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
+      <label class="theme-control">
+        <span class="theme-control-label">Theme</span>
+        <select class="theme-select" data-theme-picker aria-label="Choose visual theme">
+          <option value="studio">Studio</option>
+          <option value="paper">Paper</option>
+          <option value="signal">Signal</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -95,7 +85,7 @@
       <div class="hero-content">
         <div class="hero-copy reveal">
           <p class="eyebrow">BSCS student at Bahria University</p>
-          <h1 class="gradient-text">Muhammad Ibad Siddiqui</h1>
+          <h1 class="gradient-text kinetic-title" aria-label="Muhammad Ibad Siddiqui"><span class="kinetic-word">Muhammad</span> <span class="kinetic-word">Ibad</span> <span class="kinetic-word">Siddiqui</span></h1>
           <!-- Typewriter rotating role text -->
           <p class="hero-role"><span data-typewriter></span><span class="typewriter-caret" aria-hidden="true">|</span></p>
           <p class="hero-lede">
@@ -190,7 +180,7 @@
                 <li>Built as a three-member university project at Bahria University.</li>
               </ul>
               <div class="project-tech-tags" aria-label="Technologies used"><span>EMU8086</span><span>Assembly</span><span>Lookup tables</span></div>
-              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/Scientific-Calculator-EMU8086-ASM" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
+              <div class="project-actions"><button class="button project-preview-trigger" type="button" data-project-preview>Open visual preview</button><a href="https://github.com/Ibadsiddiqui55/Scientific-Calculator-EMU8086-ASM" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
 
@@ -205,7 +195,7 @@
                 <li>Focused on a practical animal care experience.</li>
               </ul>
               <div class="project-tech-tags" aria-label="Technologies used"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MongoDB</span><span>Node.js</span></div>
-              <div class="project-actions"><a href="mailto:ibadsiddiqui505@gmail.com?subject=Curavet%20project" class="button button-primary">Ask me about Curavet</a></div>
+              <div class="project-actions"><button class="button project-preview-trigger" type="button" data-project-preview>Open visual preview</button><a href="mailto:ibadsiddiqui505@gmail.com?subject=Curavet%20project" class="button button-primary">Ask me about Curavet</a></div>
             </div>
           </article>
 
@@ -220,7 +210,7 @@
                 <li>Includes deposits, withdrawals, fast cash, mini slips, and balance inquiries.</li>
               </ul>
               <div class="project-tech-tags" aria-label="Technologies used"><span>Java</span><span>Swing</span><span>JDBC</span><span>MS Access</span></div>
-              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/ATM-system-java" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
+              <div class="project-actions"><button class="button project-preview-trigger" type="button" data-project-preview>Open visual preview</button><a href="https://github.com/Ibadsiddiqui55/ATM-system-java" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
 
@@ -235,14 +225,89 @@
                 <li>Handles password protection, change return, and stock control.</li>
               </ul>
               <div class="project-tech-tags" aria-label="Technologies used"><span>C++</span><span>OOP</span><span>File I/O</span></div>
-              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/vending-machine-cpp" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
+              <div class="project-actions"><button class="button project-preview-trigger" type="button" data-project-preview>Open visual preview</button><a href="https://github.com/Ibadsiddiqui55/vending-machine-cpp" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Wave: white projects → gray terminal -->
+
+    <!-- ======================== RESPONSIVE UI LAB ======================== -->
+    <section class="section viewport-lab-section" id="viewport-lab" data-viewport-lab>
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Responsive UI Lab</p>
+          <h2>One interface. Different constraints.</h2>
+          <p>Scroll the design notes, switch the viewport, and interact with a small web concept built directly into this page.</p>
+        </div>
+        <div class="viewport-lab-grid">
+          <div class="lab-story" aria-label="Responsive design notes">
+            <article class="lab-step is-current" data-lab-step-card="0">
+              <span class="lab-step-number">01 / Composition</span>
+              <h3>Start with a clear visual hierarchy.</h3>
+              <p>Type, spacing, and one strong focal point make the first screen easy to scan before any animation begins.</p>
+            </article>
+            <article class="lab-step" data-lab-step-card="1">
+              <span class="lab-step-number">02 / Transformation</span>
+              <h3>Let the layout respond to its space.</h3>
+              <p>The browser controls change the actual width of this preview. Its navigation and content reorganize for each viewport.</p>
+            </article>
+            <article class="lab-step" data-lab-step-card="2">
+              <span class="lab-step-number">03 / Interaction</span>
+              <h3>Give the details a useful response.</h3>
+              <p>Try saving the route. Small actions should feel tangible, stay understandable, and never block the content.</p>
+            </article>
+          </div>
+          <div class="lab-sticky">
+            <div class="browser-preview reveal">
+              <div class="browser-toolbar">
+                <div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="browser-address">fieldnote.studio / concept</span>
+                <span class="browser-live-indicator"><i></i> LIVE UI</span>
+              </div>
+              <div class="preview-viewport" data-live-viewport data-size="desktop">
+                <div class="demo-site">
+                  <header class="demo-nav">
+                    <a class="demo-wordmark" href="#viewport-lab" tabindex="-1"><span class="demo-mark">F</span> fieldnote</a>
+                    <nav class="demo-nav-links" aria-label="Preview navigation"><span>Discover</span><span>Collections</span><span>Journal</span></nav>
+                    <button class="demo-nav-action" type="button" data-demo-save aria-pressed="false">Save a place <span aria-hidden="true">↗</span></button>
+                  </header>
+                  <div class="demo-hero">
+                    <div class="demo-copy">
+                      <span class="demo-kicker">A SMALL GUIDE TO GOING OUTSIDE</span>
+                      <h3>Keep a little room for <em>somewhere new.</em></h3>
+                      <p>Fieldnote turns a free afternoon into a route worth remembering.</p>
+                      <button class="demo-save-button" type="button" data-demo-save aria-pressed="false">Save this route <span aria-hidden="true">↗</span></button>
+                      <span class="demo-saved-status" data-demo-status aria-live="polite">4 stops · 2.4 km · made for wandering</span>
+                    </div>
+                    <div class="demo-art" aria-label="Illustrated route card">
+                      <div class="demo-art-sun"></div><div class="demo-route-line"></div>
+                      <span class="demo-pin demo-pin-one">01</span><span class="demo-pin demo-pin-two">02</span><span class="demo-pin demo-pin-three">03</span>
+                      <div class="demo-art-caption"><strong>Clifton, slowly</strong><span>Karachi · Saturday edit</span></div>
+                      <span class="demo-sticker">FIELD<br>NOTES<br><b>№ 04</b></span>
+                    </div>
+                  </div>
+                  <div class="demo-bottom"><span>THIS WEEK'S ROUTE</span><span class="demo-bottom-line"></span><span>OPEN MAP <b>↗</b></span></div>
+                </div>
+              </div>
+              <div class="browser-controls">
+                <span class="browser-controls-label">Preview width</span>
+                <div class="viewport-buttons" role="group" aria-label="Choose preview viewport">
+                  <button type="button" data-lab-size="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" data-lab-size="tablet" aria-pressed="false">Tablet</button>
+                  <button type="button" data-lab-size="mobile" aria-pressed="false">Phone</button>
+                </div>
+                <span class="browser-state" data-lab-status aria-live="polite">Desktop · Composition</span>
+              </div>
+            </div>
+            <p class="lab-caption">Interface experiment · built into this portfolio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave: UI Lab → gray terminal -->
     <div class="wave-sep wave-light-to-gray" aria-hidden="true">
       <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M0,20 C240,70 480,0 720,35 C960,70 1200,10 1440,40 L1440,70 L0,70 Z" fill="currentColor"/>
@@ -459,11 +524,34 @@
     </section>
   </main>
 
+  <dialog class="project-preview-dialog" data-project-dialog aria-labelledby="project-preview-title">
+    <div class="preview-dialog-shell">
+      <div class="preview-dialog-heading">
+        <div><span class="preview-dialog-kicker">PROJECT WINDOW</span><h2 id="project-preview-title" data-preview-title>Project preview</h2></div>
+        <button class="preview-close" type="button" data-preview-close aria-label="Close project preview">Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div class="preview-window-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-preview-address>ibad.dev / project-preview</span><span>VISUAL SNAPSHOT</span></div>
+      <div class="project-preview-stage" data-project-preview-stage><div data-project-preview-content data-size="desktop"></div></div>
+      <div class="preview-dialog-footer">
+        <div><p data-preview-description></p><span class="preview-size-status" data-preview-size-status aria-live="polite">Desktop · screenshot preview</span></div>
+        <div class="preview-dialog-actions">
+          <div class="viewport-buttons" role="group" aria-label="Choose screenshot preview width">
+            <button type="button" data-project-size="desktop" aria-pressed="true">Desktop</button>
+            <button type="button" data-project-size="tablet" aria-pressed="false">Tablet</button>
+            <button type="button" data-project-size="mobile" aria-pressed="false">Phone</button>
+          </div>
+          <a class="button button-primary" data-preview-source href="#" target="_blank" rel="noopener noreferrer">View project</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <p>&copy; <span data-year></span> Muhammad Ibad Siddiqui. Built for portfolio presentation.</p>
     <a href="#home">Back to top</a>
   </footer>
 
+  <div class="context-cursor" data-context-cursor aria-hidden="true"><span class="context-cursor-orb"></span><span class="context-cursor-label" data-context-cursor-label>EXPLORE</span></div>
   <script src="script.js"></script>
 </body>
 </html>

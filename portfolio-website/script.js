@@ -6,7 +6,7 @@ const revealItems = document.querySelectorAll(".reveal");
 const yearTarget = document.querySelector("[data-year]");
 const copyButton = document.querySelector("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");
-const themeToggle = document.querySelector("[data-theme-toggle]");
+const themePicker = document.querySelector("[data-theme-picker]");
 const soundToggle = document.querySelector("[data-sound-toggle]");
 const scrollProgress = document.querySelector(".scroll-progress");
 const email = "ibadsiddiqui505@gmail.com";
@@ -56,127 +56,6 @@ if (soundToggle) {
     if (soundEnabled) {
       playSuccessSound();
     }
-  });
-}
-
-let introAudioStarted = false;
-
-// 1. Cinematic Multi-Stage Intro Soundscape (Synchronized to starting text load)
-function playIntroSoundscape() {
-  if (!soundEnabled || introAudioStarted) return;
-  const ctx = getAudioCtx();
-  if (!ctx) return;
-  introAudioStarted = true;
-
-  const now = ctx.currentTime + 0.04;
-
-  /* --- A. Ambient Cyber Sub-Bass Drone (Swells under the intro text) --- */
-  const droneGain = ctx.createGain();
-  droneGain.gain.setValueAtTime(0.001, now);
-  droneGain.gain.exponentialRampToValueAtTime(0.12, now + 1.2);
-  droneGain.gain.setValueAtTime(0.12, now + 4.8);
-  droneGain.gain.exponentialRampToValueAtTime(0.0001, now + 6.2);
-
-  const droneFilter = ctx.createBiquadFilter();
-  droneFilter.type = "lowpass";
-  droneFilter.frequency.setValueAtTime(260, now);
-  droneFilter.frequency.exponentialRampToValueAtTime(750, now + 3.8);
-
-  [55, 110, 164.81].forEach((freq, i) => {
-    const osc = ctx.createOscillator();
-    osc.type = i === 0 ? "sawtooth" : "sine";
-    osc.frequency.setValueAtTime(freq, now);
-    osc.connect(droneFilter);
-    osc.start(now);
-    osc.stop(now + 6.2);
-  });
-  droneFilter.connect(droneGain);
-  droneGain.connect(ctx.destination);
-
-  /* --- B. Synchronized Crystal Chimes on Each Text Phrase Arrival --- */
-  // Synced with CSS animation delays in index.html (360ms, 960ms, 1560ms, 2300ms, 3000ms, 3700ms)
-  const textEvents = [
-    { delay: 0.36, freqs: [1108.73, 1318.51], vol: 0.08, type: "sine" },     // "Hello, world."
-    { delay: 0.96, freqs: [880.00, 1108.73],  vol: 0.09, type: "sine" },     // "I'm Muhammad"
-    { delay: 1.56, freqs: [659.25, 880, 1318.51], vol: 0.12, type: "triangle" }, // "Ibad Siddiqui"
-    { delay: 2.30, freqs: [739.99, 880, 1108.73], vol: 0.10, type: "sine" }, // "I build useful software"
-    { delay: 3.00, freqs: [1318.51, 1661.22], vol: 0.11, type: "triangle" }, // "from first idea"
-    { delay: 3.70, freqs: [880, 1108.73, 1318.51, 1760], vol: 0.14, type: "sine" } // "to final screen."
-  ];
-
-  textEvents.forEach((ev) => {
-    const t = now + ev.delay;
-    ev.freqs.forEach((freq, idx) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = ev.type;
-      osc.frequency.setValueAtTime(freq, t);
-
-      const noteGain = (ev.vol / ev.freqs.length) * (idx === 0 ? 1 : 0.85);
-      gain.gain.setValueAtTime(0.001, t);
-      gain.gain.exponentialRampToValueAtTime(noteGain, t + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
-
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + 0.8);
-    });
-  });
-
-  /* --- C. Cinematic Riser Sweep (Builds tension at 4.6s to 5.7s as progress bar finishes) --- */
-  const riserStart = now + 4.6;
-  const riserGain = ctx.createGain();
-  riserGain.gain.setValueAtTime(0.001, riserStart);
-  riserGain.gain.exponentialRampToValueAtTime(0.14, riserStart + 0.95);
-  riserGain.gain.exponentialRampToValueAtTime(0.0001, riserStart + 1.25);
-
-  const riserOsc = ctx.createOscillator();
-  riserOsc.type = "sine";
-  riserOsc.frequency.setValueAtTime(110, riserStart);
-  riserOsc.frequency.exponentialRampToValueAtTime(550, riserStart + 1.15);
-
-  riserOsc.connect(riserGain);
-  riserGain.connect(ctx.destination);
-  riserOsc.start(riserStart);
-  riserOsc.stop(riserStart + 1.3);
-
-  /* --- D. Grand Portal Reveal Resolution (Resolves as intro screen slides away at ~5.8s) --- */
-  const revealTime = now + 5.75;
-  const revealMaster = ctx.createGain();
-  revealMaster.gain.setValueAtTime(0.001, revealTime);
-  revealMaster.gain.exponentialRampToValueAtTime(0.24, revealTime + 0.3);
-  revealMaster.gain.exponentialRampToValueAtTime(0.0001, revealTime + 2.8);
-  revealMaster.connect(ctx.destination);
-
-  // Radiant A-major 9th resolving chord: A2 (110), E3 (164.8), A3 (220), C#4 (277.2), E4 (330), B4 (493.9), E5 (659.3)
-  const portalChord = [110, 164.81, 220, 277.18, 330, 493.88, 659.25];
-  portalChord.forEach((freq, idx) => {
-    const osc = ctx.createOscillator();
-    const g = ctx.createGain();
-    const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
-
-    osc.type = idx < 2 ? "triangle" : "sine";
-    osc.frequency.setValueAtTime(freq * 0.99, revealTime);
-    osc.frequency.exponentialRampToValueAtTime(freq, revealTime + 0.22);
-
-    const noteT = revealTime + idx * 0.04;
-    g.gain.setValueAtTime(0.001, noteT);
-    g.gain.exponentialRampToValueAtTime(0.18 / Math.sqrt(idx + 1), noteT + 0.18);
-    g.gain.exponentialRampToValueAtTime(0.0001, noteT + 2.4);
-
-    if (pan) {
-      pan.pan.value = ((idx / (portalChord.length - 1)) - 0.5) * 0.8;
-      osc.connect(g);
-      g.connect(pan);
-      pan.connect(revealMaster);
-    } else {
-      osc.connect(g);
-      g.connect(revealMaster);
-    }
-
-    osc.start(noteT);
-    osc.stop(revealTime + 2.8);
   });
 }
 
@@ -349,45 +228,26 @@ function playCounterDoneSound() {
   osc.stop(now + 0.2);
 }
 
-// Ensure soundscape starts on page load or on first user gesture
-const triggerAudioOnFirstGesture = () => {
-  playIntroSoundscape();
-  window.removeEventListener("pointerdown", triggerAudioOnFirstGesture);
-  window.removeEventListener("keydown", triggerAudioOnFirstGesture);
-  window.removeEventListener("wheel", triggerAudioOnFirstGesture);
-};
-window.addEventListener("pointerdown", triggerAudioOnFirstGesture, { once: true });
-window.addEventListener("keydown", triggerAudioOnFirstGesture, { once: true });
-window.addEventListener("wheel", triggerAudioOnFirstGesture, { once: true });
-
-// Attempt instant start on load
-if (document.readyState === "complete") {
-  playIntroSoundscape();
-} else {
-  window.addEventListener("load", playIntroSoundscape);
-}
-
-/* ============================================================
-   Dark / Light Mode Theme System
-   ============================================================ */
+/* Visual theme modes */
 function initTheme() {
   const savedTheme = localStorage.getItem("theme");
   const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
-  setTheme(initialTheme);
+  const legacyTheme = savedTheme === "dark" ? "signal" : savedTheme === "light" ? "studio" : savedTheme;
+  setTheme(legacyTheme || (prefersDark ? "signal" : "studio"));
 }
 
 function setTheme(theme) {
-  document.documentElement.setAttribute("data-theme", theme);
-  localStorage.setItem("theme", theme);
+  const validThemes = ["studio", "paper", "signal"];
+  const selectedTheme = validThemes.includes(theme) ? theme : "studio";
+  document.documentElement.setAttribute("data-theme", selectedTheme);
+  localStorage.setItem("theme", selectedTheme);
+  if (themePicker) themePicker.value = selectedTheme;
 }
 
-if (themeToggle) {
-  themeToggle.addEventListener("click", () => {
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-    const nextTheme = currentTheme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    playThemeSound(nextTheme === "dark");
+if (themePicker) {
+  themePicker.addEventListener("change", () => {
+    setTheme(themePicker.value);
+    playThemeSound(themePicker.value === "signal");
   });
 }
 
@@ -436,6 +296,159 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
+
+// Morph section dividers into view. Reduced-motion users see them in their final state.
+const waveDividers = document.querySelectorAll(".wave-sep");
+if (reduceMotion) {
+  waveDividers.forEach((wave) => wave.classList.add("is-visible"));
+} else if (waveDividers.length) {
+  const waveObserver = new IntersectionObserver((entries, obs) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  waveDividers.forEach((wave) => waveObserver.observe(wave));
+}
+
+// Project screenshots open in a dialog with selectable viewport widths.
+const projectDialog = document.querySelector("[data-project-dialog]");
+const previewContent = document.querySelector("[data-project-preview-content]");
+const previewTitle = document.querySelector("[data-preview-title]");
+const previewDescription = document.querySelector("[data-preview-description]");
+const previewAddress = document.querySelector("[data-preview-address]");
+const previewSizeStatus = document.querySelector("[data-preview-size-status]");
+const previewSource = document.querySelector("[data-preview-source]");
+
+function setProjectPreviewSize(size) {
+  if (!previewContent) return;
+  previewContent.dataset.size = size;
+  document.querySelectorAll("[data-project-size]").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.projectSize === size));
+  });
+  if (previewSizeStatus) previewSizeStatus.textContent = `${size === "mobile" ? "Phone" : size[0].toUpperCase() + size.slice(1)} · screenshot preview`;
+}
+
+if (projectDialog && previewContent) {
+  document.querySelectorAll("[data-project-preview]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".project-card");
+      if (!card) return;
+      const title = card.querySelector("h3")?.textContent?.trim() || "Project preview";
+      const description = card.querySelector(".project-body > p")?.textContent?.trim() || "Project interface preview.";
+      const source = card.querySelector(".project-actions a");
+      const screenshot = card.querySelector(":scope > img");
+      const visual = screenshot ? screenshot.cloneNode(true) : card.querySelector(":scope > .project-visual")?.cloneNode(true);
+      previewTitle.textContent = title;
+      previewDescription.textContent = description;
+      previewAddress.textContent = `portfolio.preview / ${title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "")}`;
+      previewContent.replaceChildren();
+      if (visual) {
+        if (visual.tagName === "IMG") {
+          visual.removeAttribute("loading");
+          visual.removeAttribute("width");
+          visual.removeAttribute("height");
+        }
+        previewContent.appendChild(visual);
+      }
+      if (source) {
+        previewSource.href = source.href;
+        previewSource.textContent = source.textContent.trim();
+        previewSource.hidden = false;
+        previewSource.target = source.target || "_self";
+        previewSource.rel = source.rel || "";
+      } else {
+        previewSource.hidden = true;
+      }
+      setProjectPreviewSize("desktop");
+      projectDialog.showModal();
+      playCardFlipSound();
+    });
+  });
+  document.querySelector("[data-preview-close]")?.addEventListener("click", () => projectDialog.close());
+  projectDialog.addEventListener("click", (event) => {
+    if (event.target === projectDialog) projectDialog.close();
+  });
+  document.querySelectorAll("[data-project-size]").forEach((button) => {
+    button.addEventListener("click", () => {
+      setProjectPreviewSize(button.dataset.projectSize);
+      playPageTransitionSound();
+    });
+  });
+}
+
+// Scroll-led notes control a hand-built mini-site. Its width changes the actual layout.
+const viewportLab = document.querySelector("[data-viewport-lab]");
+const labSteps = document.querySelectorAll("[data-lab-step-card]");
+const liveViewport = document.querySelector("[data-live-viewport]");
+const labStatus = document.querySelector("[data-lab-status]");
+let activeLabStep = 0;
+let activeLabSize = "desktop";
+
+function setLabStep(step) {
+  activeLabStep = step;
+  if (viewportLab) viewportLab.dataset.activeStep = String(step);
+  labSteps.forEach((item) => item.classList.toggle("is-current", Number(item.dataset.labStepCard) === step));
+  const names = ["Composition", "Transformation", "Interaction"];
+  if (labStatus) labStatus.textContent = `${activeLabSize[0].toUpperCase() + activeLabSize.slice(1)} · ${names[step] || names[0]}`;
+}
+
+function setLabSize(size) {
+  activeLabSize = size;
+  if (liveViewport) liveViewport.dataset.size = size;
+  document.querySelectorAll("[data-lab-size]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.labSize === size)));
+  if (labStatus) labStatus.textContent = `${size[0].toUpperCase() + size.slice(1)} · ${["Composition", "Transformation", "Interaction"][activeLabStep]}`;
+}
+
+if (viewportLab && labSteps.length) {
+  if (reduceMotion) {
+    setLabStep(0);
+  } else {
+    const labObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) setLabStep(Number(entry.target.dataset.labStepCard));
+      });
+    }, { threshold: 0.55, rootMargin: "-8% 0px -12% 0px" });
+    labSteps.forEach((step) => labObserver.observe(step));
+  }
+  document.querySelectorAll("[data-lab-size]").forEach((button) => {
+    button.addEventListener("click", () => { setLabSize(button.dataset.labSize); playPageTransitionSound(); });
+  });
+  document.querySelectorAll("[data-demo-save]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const saved = button.getAttribute("aria-pressed") !== "true";
+      document.querySelectorAll("[data-demo-save]").forEach((saveButton) => {
+        saveButton.setAttribute("aria-pressed", String(saved));
+        saveButton.innerHTML = saved ? 'Saved to collection <span aria-hidden="true">✓</span>' : 'Save this route <span aria-hidden="true">↗</span>';
+      });
+      const status = document.querySelector("[data-demo-status]");
+      if (status) status.textContent = saved ? "Saved · 4 stops are ready for your next free afternoon" : "4 stops · 2.4 km · made for wandering";
+      playSuccessSound();
+    });
+  });
+}
+
+// Context-aware cursor accent, limited to the project cards on a mouse or trackpad.
+const contextCursor = document.querySelector("[data-context-cursor]");
+const contextCursorLabel = document.querySelector("[data-context-cursor-label]");
+if (contextCursor && window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+  document.body.classList.add("has-context-cursor");
+  document.addEventListener("pointermove", (event) => {
+    contextCursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
+    const card = event.target.closest?.(".project-card");
+    if (!card) {
+      contextCursor.classList.remove("is-active");
+      return;
+    }
+    contextCursor.classList.add("is-active");
+    const control = event.target.closest?.("[data-project-preview], .project-actions a");
+    contextCursorLabel.textContent = control?.hasAttribute("data-project-preview") ? "PREVIEW" : control ? "OPEN" : "EXPLORE";
+  });
+  document.addEventListener("pointerleave", () => contextCursor.classList.remove("is-active"));
+}
+
 
 function syncActiveNav() {
   let current = null;
@@ -927,7 +940,7 @@ const CLI_COMMANDS = {
   <span class="term-cmd" data-cmd="projects">projects</span>       - View featured projects & repo links
   <span class="term-cmd" data-cmd="journey">journey</span>        - Education, internship & achievements
   <span class="term-cmd" data-cmd="contact">contact</span>        - Email, phone, LinkedIn & GitHub
-  <span class="term-cmd" data-cmd="theme dark">theme [d|l]</span>    - Switch theme ('dark' or 'light')
+  <span class="term-cmd" data-cmd="theme signal">theme [studio|paper|signal]</span> - Change visual mode
   <span class="term-cmd" data-cmd="sound on">sound [on|off]</span> - Toggle Web Audio synthesizer
   <span class="term-cmd" data-cmd="download-cv">download-cv</span>    - Download résumé PDF
   <span class="term-cmd" data-cmd="clear">clear</span>          - Clear terminal output
@@ -1067,16 +1080,14 @@ function executeCommand(rawCmd) {
   if (clean.toLowerCase() === "sudo hire-ibad" || clean.toLowerCase() === "hire") {
     responseHtml = CLI_COMMANDS["sudo hire-ibad"]();
   } else if (base === "theme") {
-    if (arg === "dark" || arg === "d") {
-      setTheme("dark");
-      playThemeSound(true);
-      responseHtml = `<div class="term-output term-success">Theme switched to DARK mode.</div>`;
-    } else if (arg === "light" || arg === "l") {
-      setTheme("light");
-      playThemeSound(false);
-      responseHtml = `<div class="term-output term-success">Theme switched to LIGHT mode.</div>`;
+    const aliases = { dark: "signal", d: "signal", light: "studio", l: "studio" };
+    const nextTheme = aliases[arg] || arg;
+    if (["studio", "paper", "signal"].includes(nextTheme)) {
+      setTheme(nextTheme);
+      playThemeSound(nextTheme === "signal");
+      responseHtml = `<div class="term-output term-success">Visual mode changed to ${nextTheme.toUpperCase()}.</div>`;
     } else {
-      responseHtml = `<div class="term-output term-warning">Usage: theme [dark|light]</div>`;
+      responseHtml = `<div class="term-output term-warning">Usage: theme [studio|paper|signal]</div>`;
     }
   } else if (base === "sound") {
     if (arg === "on" || arg === "1") {
