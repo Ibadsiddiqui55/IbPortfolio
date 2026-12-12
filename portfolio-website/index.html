@@ -20,6 +20,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <noscript>
+    <style>
+      .reveal, .hero-copy > * { opacity: 1; transform: none; }
+    </style>
+  </noscript>
 </head>
 <body>
 
@@ -88,7 +93,7 @@
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <div class="hero-copy">
+        <div class="hero-copy reveal">
           <p class="eyebrow">BSCS student at Bahria University</p>
           <h1 class="gradient-text">Muhammad Ibad Siddiqui</h1>
           <!-- Typewriter rotating role text -->
@@ -108,7 +113,7 @@
           </div>
         </div>
 
-        <div class="hero-portrait">
+        <div class="hero-portrait reveal">
           <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Muhammad Ibad Siddiqui" width="800" height="1000" fetchpriority="high" decoding="async">
           <div class="portrait-badge" aria-label="Developer focus">
             <span>Full Stack Developer</span>
