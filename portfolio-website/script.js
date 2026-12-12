@@ -3,8 +3,6 @@ const nav = document.querySelector("[data-nav]");
 const navToggle = document.querySelector("[data-nav-toggle]");
 const navLinks = Array.from(document.querySelectorAll(".site-nav a"));
 const revealItems = document.querySelectorAll(".reveal");
-const introScreen = document.querySelector("[data-intro-screen]");
-const introSkip = document.querySelector("[data-intro-skip]");
 const yearTarget = document.querySelector("[data-year]");
 const copyButton = document.querySelector("[data-copy-email]");
 const copyStatus = document.querySelector("[data-copy-status]");
@@ -12,20 +10,13 @@ const themeToggle = document.querySelector("[data-theme-toggle]");
 const soundToggle = document.querySelector("[data-sound-toggle]");
 const scrollProgress = document.querySelector(".scroll-progress");
 const email = "ibadsiddiqui505@gmail.com";
-const introStartedAt = performance.now();
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const phoneIntro = window.matchMedia("(max-width: 620px)").matches;
-const tabletIntro = window.matchMedia("(max-width: 900px)").matches;
-const introMinDuration = reduceMotion ? 0 : phoneIntro ? 6800 : tabletIntro ? 6500 : 6200;
-const introExitDuration = reduceMotion ? 0 : 900;
-let introDone = false;
 
 /* ============================================================
    Web Audio API Sound FX System
    ============================================================ */
 let audioCtx = null;
 let soundEnabled = localStorage.getItem("sound") === "on";
-let bootPlayed = false;
 
 if (!soundEnabled) {
   document.body.classList.add("is-muted");
@@ -415,39 +406,6 @@ function closeNav() {
   if (navToggle) {
     navToggle.setAttribute("aria-expanded", "false");
   }
-}
-
-function finishIntro(skip = false) {
-  if (introDone) {
-    return;
-  }
-
-  introDone = true;
-
-  if (!introScreen) {
-    document.body.classList.remove("intro-active");
-    document.body.classList.add("intro-complete");
-    return;
-  }
-
-  const elapsed = performance.now() - introStartedAt;
-  const remaining = skip ? 0 : Math.max(introMinDuration - elapsed, 0);
-
-  window.setTimeout(() => {
-    introScreen.classList.add("is-finished");
-    introScreen.setAttribute("aria-hidden", "true");
-
-    window.setTimeout(() => {
-      document.body.classList.remove("intro-active");
-      document.body.classList.add("intro-complete");
-      introScreen.remove();
-      playBootSound();
-    }, introExitDuration);
-  }, remaining);
-}
-
-if (introSkip) {
-  introSkip.addEventListener("click", () => finishIntro(true));
 }
 
 if (navToggle && nav) {
@@ -1236,9 +1194,3 @@ window.addEventListener("scroll", () => {
   syncActiveNav();
   updateScrollProgress();
 }, { passive: true });
-
-if (document.readyState === "complete") {
-  finishIntro();
-} else {
-  window.addEventListener("load", finishIntro);
-}
