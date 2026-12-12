@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Portfolio website for Muhammad Ibad Siddiqui, BS Computer Science student and full stack developer.">
+
+  <!-- Open Graph / Social sharing -->
+  <meta property="og:title" content="Muhammad Ibad Siddiqui | Portfolio">
+  <meta property="og:description" content="Aspiring full-stack developer and BSCS student at Bahria University. Projects in Java, C++, Python, JavaScript &amp; Assembly.">
+  <meta property="og:image" content="assets/profile.jpg">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Muhammad Ibad Siddiqui | Portfolio">
+  <meta name="twitter:description" content="Aspiring full-stack developer and BSCS student at Bahria University.">
+
   <title>Muhammad Ibad Siddiqui | Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="assets/site-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +33,11 @@
   </noscript>
 </head>
 <body class="intro-active">
-  <div class="intro-screen" data-intro-screen aria-label="Opening intro: Hello world. I am Muhammad Ibad Siddiqui. I build useful software from first idea to final screen.">
+
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="intro-screen" data-intro-screen role="region" aria-label="Portfolio introduction">
     <div class="intro-copy" aria-hidden="true">
       <span>Hello, world.</span>
       <span>I'm Muhammad</span>
@@ -32,6 +46,7 @@
       <span>from first idea</span>
       <span>to final screen.</span>
     </div>
+    <button class="intro-skip" type="button" data-intro-skip>Skip intro <span aria-hidden="true">→</span></button>
   </div>
 
   <header class="site-header" data-header>
@@ -47,36 +62,77 @@
     <nav class="site-nav" data-nav>
       <a href="#about">About</a>
       <a href="#projects">Projects</a>
+      <a href="#terminal">Terminal</a>
       <a href="#skills">Skills</a>
       <a href="#journey">Journey</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="header-controls">
+      <!-- Sound FX toggle -->
+      <button class="sound-toggle" type="button" aria-label="Toggle sound effects" data-sound-toggle title="Toggle sound effects">
+        <!-- Speaker with sound waves (sound on) -->
+        <svg class="icon-sound-on" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+        <!-- Speaker with slash (sound off) -->
+        <svg class="icon-sound-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <!-- Dark / Light mode toggle -->
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode" data-theme-toggle title="Toggle theme">
+        <!-- Sun icon (shown in dark mode) -->
+        <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"/>
+          <line x1="12" y1="1" x2="12" y2="3"/>
+          <line x1="12" y1="21" x2="12" y2="23"/>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+          <line x1="1" y1="12" x2="3" y2="12"/>
+          <line x1="21" y1="12" x2="23" y2="12"/>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+        </svg>
+        <!-- Moon icon (shown in light mode) -->
+        <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
   </header>
 
   <main>
+    <!-- ======================== HERO ======================== -->
     <section class="hero" id="home" aria-label="Portfolio introduction">
+      <!-- Particle canvas background -->
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-overlay"></div>
       <div class="hero-content reveal">
         <div class="hero-copy">
           <p class="eyebrow">BSCS student at Bahria University</p>
-          <h1>Muhammad Ibad Siddiqui</h1>
+          <h1 class="gradient-text">Muhammad Ibad Siddiqui</h1>
+          <!-- Typewriter rotating role text -->
+          <p class="hero-role"><span data-typewriter></span><span class="typewriter-caret" aria-hidden="true">|</span></p>
           <p class="hero-lede">
             Full stack developer in training with hands-on work across Java, C++, Python,
             JavaScript, databases, GUI systems, and EMU8086 assembly projects.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">View projects</a>
-            <a class="button button-secondary" href="assets/CV_Ibad_5thSem.docx" download>Download CV</a>
+            <a class="button button-secondary" href="assets/Muhammad_Ibad_Siddiqui_CV.pdf" download="Muhammad_Ibad_Siddiqui_CV.pdf">Download résumé (PDF)</a>
           </div>
           <div class="hero-meta" aria-label="Profile highlights">
             <span>Karachi, Pakistan</span>
-            <span>Open to internships</span>
+            <span>Seeking internship or junior role</span>
             <span>1000+ LinkedIn connections</span>
           </div>
         </div>
 
         <div class="hero-portrait">
-          <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Muhammad Ibad Siddiqui" width="512" height="512" fetchpriority="high">
+          <img class="profile-photo" src="assets/profile.jpg" alt="Portrait of Muhammad Ibad Siddiqui" width="800" height="1000" fetchpriority="high" decoding="async">
           <div class="portrait-badge" aria-label="Developer focus">
             <span>Full Stack Developer</span>
             <strong>JavaScript · Java · Python</strong>
@@ -85,6 +141,14 @@
       </div>
     </section>
 
+    <!-- Wave: dark hero → light about -->
+    <div class="wave-sep wave-dark-to-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,35 C180,70 360,0 540,35 C720,70 900,0 1080,35 C1260,70 1380,20 1440,35 L1440,70 L0,70 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ======================== ABOUT ======================== -->
     <section class="section intro-band" id="about">
       <div class="section-inner split-layout">
         <div class="section-copy reveal">
@@ -104,15 +168,15 @@
         </div>
         <div class="quick-facts reveal" aria-label="Quick profile facts">
           <div>
-            <strong>3.4+</strong>
+            <strong data-counter="3.43" data-counter-decimals="2" data-counter-suffix="">3.43</strong>
             <span>Current CGPA</span>
           </div>
           <div>
-            <strong>1000+</strong>
+            <strong data-counter="1000" data-counter-suffix="+">1000+</strong>
             <span>LinkedIn connections</span>
           </div>
           <div>
-            <strong>4</strong>
+            <strong data-counter="4">4</strong>
             <span>Featured projects</span>
           </div>
           <div>
@@ -123,6 +187,7 @@
       </div>
     </section>
 
+    <!-- ======================== PROJECTS ======================== -->
     <section class="section" id="projects">
       <div class="section-inner">
         <div class="section-heading reveal">
@@ -135,85 +200,129 @@
           <article class="project-card reveal">
             <img src="assets/calculator-preview.jpg" alt="Scientific Calculator EMU8086 menu screen" width="1280" height="720" loading="lazy" decoding="async">
             <div class="project-body">
-              <div class="project-topline">
-                <span>Apr 2026 - Jun 2026</span>
-                <span>Assembly</span>
-              </div>
+              <div class="project-topline"><span>Feb 2026 - Jun 2026</span><span>Assembly</span></div>
               <h3>Scientific Calculator EMU8086</h3>
-              <p>
-                Assembly language calculator with arithmetic, logarithmic, trigonometric,
-                and bitwise operations using lookup tables.
-              </p>
+              <p>Assembly language calculator with arithmetic, logarithmic, trigonometric, and bitwise operations using lookup tables.</p>
               <ul class="clean-list">
-                <li>Implemented the complete feature logic in EMU8086 assembly.</li>
-                <li>Built as a three-member university project associated with Bahria University.</li>
+                <li>Implemented the feature logic in EMU8086 assembly.</li>
+                <li>Built as a three-member university project at Bahria University.</li>
               </ul>
+              <div class="project-tech-tags" aria-label="Technologies used"><span>EMU8086</span><span>Assembly</span><span>Lookup tables</span></div>
+              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/Scientific-Calculator-EMU8086-ASM" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
 
           <article class="project-card reveal">
-            <img src="assets/curavet-preview.jpg" alt="Curavet web project preview" width="1280" height="720" loading="lazy" decoding="async">
+            <img src="assets/curavet-preview.jpg" alt="Curavet animal care web project preview" width="1280" height="720" loading="lazy" decoding="async">
             <div class="project-body">
-              <div class="project-topline">
-                <span>Mar 2026 - May 2026</span>
-                <span>Web + MongoDB</span>
-              </div>
+              <div class="project-topline"><span>Mar 2026 - May 2026</span><span>Web + MongoDB</span></div>
               <h3>Curavet</h3>
-              <p>
-                Deployed web project built under an industry-style project management
-                hierarchy, with documentation and software project management practices.
-              </p>
+              <p>Animal care platform developed with structured project documentation and a team project-management workflow.</p>
               <ul class="clean-list">
-                <li>Worked with web development, MongoDB, and structured documentation.</li>
-                <li>Created as a practical animal care platform project.</li>
+                <li>Built with a web stack and MongoDB.</li>
+                <li>Focused on a practical animal care experience.</li>
               </ul>
+              <div class="project-tech-tags" aria-label="Technologies used"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>MongoDB</span><span>Node.js</span></div>
+              <div class="project-actions"><a href="mailto:ibadsiddiqui505@gmail.com?subject=Curavet%20project" class="button button-primary">Ask me about Curavet</a></div>
             </div>
           </article>
 
           <article class="project-card reveal">
             <img src="assets/atm-preview.jpg" alt="ATM Simulator screens for key entry, transaction menu, and slip" width="1280" height="720" loading="lazy" decoding="async">
             <div class="project-body">
-              <div class="project-topline">
-                <span>Feb 2025 - Jun 2025</span>
-                <span>Java JFrame</span>
-              </div>
+              <div class="project-topline"><span>Feb 2025 - Jun 2025</span><span>Java JFrame</span></div>
               <h3>ATM Simulator</h3>
-              <p>
-                Realistic banking system GUI with database connectivity and secure
-                account verification.
-              </p>
+              <p>Banking system GUI with database connectivity and account verification.</p>
               <ul class="clean-list">
                 <li>Used Microsoft Access for account storage and PIN validation.</li>
-                <li>Included deposit, withdraw, fast cash, mini slip, and balance inquiry flows.</li>
+                <li>Includes deposits, withdrawals, fast cash, mini slips, and balance inquiries.</li>
               </ul>
+              <div class="project-tech-tags" aria-label="Technologies used"><span>Java</span><span>Swing</span><span>JDBC</span><span>MS Access</span></div>
+              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/ATM-system-java" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
 
           <article class="project-card reveal">
-            <div class="project-visual code-visual">
-              <span>C++</span>
-            </div>
+            <div class="project-visual code-visual" aria-hidden="true"><span>C++</span></div>
             <div class="project-body">
-              <div class="project-topline">
-                <span>Sep 2024 - Jan 2025</span>
-                <span>C++</span>
-              </div>
+              <div class="project-topline"><span>Sep 2024 - Jan 2025</span><span>C++</span></div>
               <h3>Vending Machine Simulator</h3>
-              <p>
-                Console-based vending machine with persistent text-file storage,
-                role-based access, and practical error handling.
-              </p>
+              <p>Console-based vending machine with persistent storage, role-based access, and input handling.</p>
               <ul class="clean-list">
-                <li>Supported customer, stock manager, and admin roles.</li>
-                <li>Handled password protection, change return, stock control, and invalid input cases.</li>
+                <li>Supports customer, stock manager, and admin roles.</li>
+                <li>Handles password protection, change return, and stock control.</li>
               </ul>
+              <div class="project-tech-tags" aria-label="Technologies used"><span>C++</span><span>OOP</span><span>File I/O</span></div>
+              <div class="project-actions"><a href="https://github.com/Ibadsiddiqui55/vending-machine-cpp" target="_blank" rel="noopener noreferrer" class="button button-primary">View source</a></div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="skills">
+    <!-- Wave: white projects → gray terminal -->
+    <div class="wave-sep wave-light-to-gray" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C240,70 480,0 720,35 C960,70 1200,10 1440,40 L1440,70 L0,70 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ======================== TERMINAL ======================== -->
+    <section class="section section-alt terminal-section" id="terminal">
+      <div class="section-inner">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Interactive Shell</p>
+          <h2>Developer Terminal</h2>
+          <p>Explore Muhammad Ibad's portfolio via command line. Type commands or click the quick suggestions below.</p>
+        </div>
+
+        <div class="terminal-wrapper reveal">
+          <div class="terminal-window">
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <span class="terminal-title">ibad@bu-cs: ~ (bash)</span>
+              <button class="terminal-action-btn" type="button" data-term-clear title="Clear terminal">clear</button>
+            </div>
+            <div class="terminal-body" data-term-body role="log" aria-label="Terminal output" aria-live="polite" aria-relevant="additions">
+              <div class="term-line term-welcome">
+                <p class="term-greeting">MIS-CLI v1.2.0 [Bahria University - BSCS Interactive Session]</p>
+                <p class="term-sub">Type <span class="term-cmd">help</span> for available commands, or try <span class="term-cmd">skills</span>, <span class="term-cmd">projects</span>, or <span class="term-cmd">sudo hire-ibad</span>.</p>
+              </div>
+            </div>
+            <form class="terminal-input-row" data-term-form autocomplete="off">
+              <span class="term-prompt" aria-hidden="true">guest@ibad:~$</span>
+              <input class="term-input" type="text" data-term-input placeholder="type command (e.g. 'help')..." aria-label="Terminal command input" spellcheck="false" autocorrect="off" autocapitalize="none">
+            </form>
+          </div>
+
+          <div class="terminal-quick-cmds" aria-label="Quick terminal commands">
+            <span class="quick-cmd-label">Quick commands:</span>
+            <button type="button" class="quick-chip" data-cmd="help">help</button>
+            <button type="button" class="quick-chip" data-cmd="about">about</button>
+            <button type="button" class="quick-chip" data-cmd="skills">skills</button>
+            <button type="button" class="quick-chip" data-cmd="projects">projects</button>
+            <button type="button" class="quick-chip" data-cmd="journey">journey</button>
+            <button type="button" class="quick-chip" data-cmd="contact">contact</button>
+            <button type="button" class="quick-chip" data-cmd="download-cv">download-cv</button>
+            <button type="button" class="quick-chip" data-cmd="sudo hire-ibad">sudo hire-ibad</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wave: gray terminal → white skills -->
+    <div class="wave-sep wave-gray-to-light" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,50 C360,0 720,70 1080,25 C1200,10 1360,50 1440,30 L1440,70 L0,70 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ======================== SKILLS ======================== -->
+    <section class="section" id="skills">
       <div class="section-inner">
         <div class="section-heading reveal">
           <p class="eyebrow">Skills</p>
@@ -272,7 +381,15 @@
       </div>
     </section>
 
-    <section class="section" id="journey">
+    <!-- Wave: white skills → gray journey -->
+    <div class="wave-sep wave-light-to-gray" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C240,70 480,0 720,35 C960,70 1200,10 1440,40 L1440,70 L0,70 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ======================== JOURNEY ======================== -->
+    <section class="section section-alt" id="journey">
       <div class="section-inner">
         <div class="section-heading reveal">
           <p class="eyebrow">Journey</p>
@@ -286,7 +403,7 @@
               <p class="timeline-label">Education</p>
               <h3>Bahria University Karachi Campus</h3>
               <p>Bachelor's of Computer Science, Computer Science</p>
-              <p class="muted">Sep 2024 - Jul 2028 | Current CGPA: 3.4+</p>
+              <p class="muted">Sep 2024 - Jul 2028 | Current CGPA: 3.43</p>
               <p>Activities include Event Management Club, Coder's Clash, and Dev's Day participation.</p>
             </div>
           </article>
@@ -296,7 +413,7 @@
             <div>
               <p class="timeline-label">Experience</p>
               <h3>Research Intern - Whales College</h3>
-              <p class="muted">Sep 2023 - Nov 2023 | Karachi, Sindh, Pakistan | Hybrid</p>
+              <p class="muted">2022 - 2023 | Karachi, Sindh, Pakistan | Hybrid</p>
               <p>
                 Conducted comparative research and prepared analysis reports on UK
                 universities, including courses, tuition fees, QS ratings, and recommendations.
@@ -330,6 +447,14 @@
       </div>
     </section>
 
+    <!-- Wave: gray journey → dark contact -->
+    <div class="wave-sep wave-gray-to-dark" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,20 C180,70 360,0 540,35 C720,70 900,10 1080,40 C1200,60 1380,10 1440,30 L1440,70 L0,70 Z" fill="currentColor"/>
+      </svg>
+    </div>
+
+    <!-- ======================== CONTACT ======================== -->
     <section class="section contact-section" id="contact">
       <div class="section-inner contact-layout">
         <div class="section-copy reveal">
@@ -343,8 +468,8 @@
         <div class="contact-panel reveal">
           <a href="mailto:ibadsiddiqui505@gmail.com">ibadsiddiqui505@gmail.com</a>
           <a href="tel:+923308797503">+92 330 8797503</a>
-          <a href="https://github.com/Ibadsiddiqui55" target="_blank" rel="noreferrer">github.com/Ibadsiddiqui55</a>
-          <a href="https://www.linkedin.com/in/muhammad-ibad-siddiqui-93921440b" target="_blank" rel="noreferrer">LinkedIn profile</a>
+          <a href="https://github.com/Ibadsiddiqui55" target="_blank" rel="noopener noreferrer">github.com/Ibadsiddiqui55</a>
+          <a href="https://www.linkedin.com/in/muhammad-ibad-siddiqui-93921440b" target="_blank" rel="noopener noreferrer">LinkedIn profile</a>
           <button class="button button-primary" type="button" data-copy-email>Copy email</button>
           <p class="copy-status" data-copy-status aria-live="polite"></p>
         </div>
